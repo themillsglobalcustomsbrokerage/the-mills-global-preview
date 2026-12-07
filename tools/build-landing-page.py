@@ -7,6 +7,8 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 book = open('book-a-call.html', encoding='utf-8').read()
 about = open('about.html', encoding='utf-8').read()
 PHONE_TEL, PHONE = '+639177129000', '+63 917 712 9000'
+WHATSAPP = '639177129000'   # number in international format, digits only (wa.me link)
+WA_TEXT = 'Hi The Mills Global, I would like to talk to a customs broker about my shipment.'
 URL = 'https://themillsglobal.com/talk-to-a-broker.html'
 TITLE = 'Talk to a Customs Broker Today | The Mills Global'
 DESC = 'Call The Mills Global and talk to a customs broker about your shipment. Customs clearance, permits and delivery under one team, with no forms and no waiting for a callback.'
@@ -20,12 +22,13 @@ head = re.sub(r'(<meta (?:property="og:description"|name="twitter:description") 
 head = head.replace('https://themillsglobal.com/book-a-call.html', URL)
 head = re.sub(r'\s*<script type="application/ld\+json">.*?</script>', '', head, flags=re.S)
 head = head.replace('<link rel="stylesheet" href="css/service-page.css?v=4">',
-                    '<link rel="stylesheet" href="css/service-page.css?v=4">\n  <link rel="stylesheet" href="css/content.css?v=8">\n  <link rel="stylesheet" href="css/landing.css?v=10">')
+                    '<link rel="stylesheet" href="css/service-page.css?v=4">\n  <link rel="stylesheet" href="css/content.css?v=8">\n  <link rel="stylesheet" href="css/landing.css?v=11">')
 gtm = re.search(r'<!-- Google Tag Manager \(noscript\) -->.*?<!-- End Google Tag Manager \(noscript\) -->', book, re.S).group(0)
 
 def ico(path): return f'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{path}</svg>'
 PHONE_ICO = ico('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/>')
 CAL_ICO = ico('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>')
+WA_ICO = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.38 9.38 0 0 1-1.44-5.01c0-5.19 4.23-9.41 9.42-9.41a9.35 9.35 0 0 1 6.66 2.76 9.35 9.35 0 0 1 2.75 6.66c0 5.19-4.23 9.41-9.42 9.41zm8.02-17.43A11.27 11.27 0 0 0 12.05.75C5.8.75.7 5.84.7 12.1c0 2 .52 3.95 1.52 5.67L.6 23.25l5.61-1.47a11.33 11.33 0 0 0 5.43 1.38h.01c6.25 0 11.34-5.09 11.34-11.35 0-3.03-1.18-5.88-3.33-8.03z"/></svg>')
 MAIL_ICO = ico('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>')
 def call_btn(label, where, cls='btn-primary'):
     return f'<a href="tel:{PHONE_TEL}" class="{cls}" data-ga="cta_call_now" data-ga-label="{where}">{PHONE_ICO} {label}</a>'
@@ -33,7 +36,11 @@ def book_btn(where):
     return f'<a href="#schedule" class="btn-secondary" data-ga="cta_book_consultation" data-ga-label="{where}">{CAL_ICO} Schedule A Meeting Today</a>'
 def mail_btn(where):
     return f'<a href="mailto:inquiry@themillsglobal.com" class="btn-secondary" data-ga="cta_email" data-ga-label="{where}">{MAIL_ICO} Email Us</a>'
-def one(where): return f'<div class="cta-pair">{call_btn("Give Us A Call Today", where)}</div>'
+def wa_btn(where, label='Chat on WhatsApp', cls='btn-secondary btn-whatsapp'):
+    from urllib.parse import quote
+    return (f'<a href="https://wa.me/{WHATSAPP}?text={quote(WA_TEXT)}" class="{cls}" target="_blank" rel="noopener" '
+            f'data-ga="cta_whatsapp" data-ga-label="{where}">{WA_ICO} {label}</a>')
+def one(where): return f'<div class="cta-pair">{call_btn("Give Us A Call Today", where)}{wa_btn(where)}</div>'
 def two(where): return f'<div class="cta-pair">{call_btn("Give Us A Call Today", where)}{book_btn(where)}</div>'
 
 nav = f"""<nav class="nav scrolled nav--lp" id="nav">
@@ -141,7 +148,7 @@ broker = f"""<section class="section section--dark lp-call">
       <p class="section__eyebrow animate-in">Talk To A Broker Now</p>
       <h2 class="services-intro__heading animate-in" data-delay="1">Talk To A Broker In The Next Five Minutes.</h2>
       <p class="services-intro__lead animate-in" data-delay="2">No forms, no queue. Call the number below and describe your shipment. We'll take it from there.</p>
-      <div class="cta-pair lp-call__buttons">{call_btn("Give Us A Call Today", "lp-broker")}</div>
+      <div class="cta-pair lp-call__buttons">{call_btn("Give Us A Call Today", "lp-broker")}{wa_btn("lp-broker")}</div>
       <p class="lp-call__sub animate-in" data-delay="4">Email <a href="mailto:inquiry@themillsglobal.com">inquiry@themillsglobal.com</a></p>
     </div>
   </section>"""
@@ -153,7 +160,8 @@ cal = re.sub(r'<div class="book-call__actions">.*?</div>', '<div class="book-cal
 
 # the same footer as every other page
 footer = about[about.index('<footer class="footer">'):about.index('</footer>') + 9]
-sticky = f'<a href="tel:{PHONE_TEL}" class="lp-callbar" data-ga="cta_call_now" data-ga-label="lp-sticky">{PHONE_ICO} Call {PHONE}</a>'
+sticky = (f'<div class="lp-callbar-wrap"><a href="tel:{PHONE_TEL}" class="lp-callbar" data-ga="cta_call_now" data-ga-label="lp-sticky">{PHONE_ICO} Call {PHONE}</a>'
+          + wa_btn('lp-sticky', '<span class="sr-only">WhatsApp</span>', 'lp-wabar') + '</div>')
 
 scripts = """<script src="js/vendor/lenis.min.js"></script>
   <script src="js/smooth.js?v=1"></script>

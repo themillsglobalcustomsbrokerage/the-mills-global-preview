@@ -152,8 +152,13 @@
 .lp-footer p { margin: 0 0 6px; }
 .lp-footer a { color: var(--color-text-light); text-decoration: underline; text-underline-offset: 3px; }
 
-/* Phones: a call button that stays in reach */
-.lp-callbar { display: none; }
+/* WhatsApp: brand green so it reads as WhatsApp at a glance */
+.btn-whatsapp { background: #25D366; border-color: #25D366; color: #fff; }
+.btn-whatsapp:hover { background: #1EBE5A; border-color: #1EBE5A; color: #fff; }
+.btn-whatsapp svg { flex: none; }
+
+/* Phones: a call button that stays in reach, with a round WhatsApp button beside it */
+.lp-callbar, .lp-wabar { display: none; }
 
 @media (max-width: 768px) {
   body.lp { padding-bottom: 76px; }
@@ -353,3 +358,28 @@
 .lp-hero__grid { grid-template-columns: minmax(0, 760px); }
 .lp-hero__stats { margin-top: var(--space-xl); max-width: 560px; }
 .lp-hero .service-hero__inner { width: 100%; }
+
+@media (max-width: 768px) {
+  .lp-callbar-wrap {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: 900;
+    display: flex;
+    gap: 10px;
+  }
+  .lp-callbar-wrap .lp-callbar { position: static; flex: 1; min-width: 0; }
+  .lp-wabar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    border-radius: 999px;
+    background: #25D366;
+    color: #fff;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .lp-wabar svg { width: 26px; height: 26px; }
+}
