@@ -1,59 +1,59 @@
 {
   "pair": "USD to PHP",
-  "rate": "63.6820",
-  "set_on": "2026-11-27",
-  "source": "Bangko Sentral ng Pilipinas (BSP) Reference Exchange Rate Bulletin, 27 November 2026",
+  "rate": "64.0670",
+  "set_on": "2026-12-11",
+  "source": "Bangko Sentral ng Pilipinas (BSP) Reference Exchange Rate Bulletin, 11 December 2026",
   "source_url": "https://www.bsp.gov.ph/",
   "currencies": [
     {
       "country": "Japan",
       "code": "JPY",
-      "php": "0.3999"
+      "php": "0.3964"
     },
     {
       "country": "United Kingdom",
       "code": "GBP",
-      "php": "83.5062"
+      "php": "82.7361"
     },
     {
       "country": "Hong Kong",
       "code": "HKD",
-      "php": "8.1262"
+      "php": "8.1781"
     },
     {
       "country": "Switzerland",
       "code": "CHF",
-      "php": "76.3207"
+      "php": "74.0574"
     },
     {
       "country": "Canada",
       "code": "CAD",
-      "php": "44.6954"
+      "php": "44.5002"
     },
     {
       "country": "Singapore",
       "code": "SGD",
-      "php": "49.3506"
+      "php": "49.3849"
     },
     {
       "country": "Australia",
       "code": "AUD",
-      "php": "42.2339"
+      "php": "41.6628"
     },
     {
       "country": "Bahrain",
       "code": "BHD",
-      "php": "168.9626"
+      "php": "169.9931"
     },
     {
       "country": "Saudi Arabia",
       "code": "SAR",
-      "php": "16.9819"
+      "php": "17.0641"
     },
     {
       "country": "Brunei",
       "code": "BND",
-      "php": "49.1601"
+      "php": "49.1953"
     },
     {
       "country": "Indonesia",
@@ -63,27 +63,27 @@
     {
       "country": "Thailand",
       "code": "THB",
-      "php": "1.8711"
+      "php": "1.8854"
     },
     {
       "country": "UAE",
       "code": "AED",
-      "php": "17.3402"
+      "php": "17.4431"
     },
     {
       "country": "Europe",
       "code": "EUR",
-      "php": "69.8655"
+      "php": "68.9617"
     },
     {
       "country": "Korea",
       "code": "KRW",
-      "php": "0.0474"
+      "php": "0.0482"
     },
     {
       "country": "China",
       "code": "CNY",
-      "php": "9.5606"
+      "php": "9.5929"
     }
   ],
   "note": "Every Friday, copy the Phil. Peso equivalents from the BSP Reference Exchange Rate Bulletin and set 'set_on' to that Friday. The page works out the Saturday start and the following Friday end by itself."
